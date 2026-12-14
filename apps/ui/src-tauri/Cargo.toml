@@ -55,6 +55,7 @@ gtk = "0.18"
 
 [target."cfg(not(any(target_os = \"android\", target_os = \"ios\")))".dependencies]
 tauri-plugin-autostart = "2"
+tauri-plugin-global-shortcut = "2"
 tauri-plugin-updater = "2.9"
 # One running app per channel: a second launch (Start menu, launcher, Finder) opens the running
 # app's window instead of starting a second process and tray (R16). Keep the existing

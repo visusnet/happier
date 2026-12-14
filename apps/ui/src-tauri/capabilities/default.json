@@ -51,6 +51,8 @@
     "allow-desktop-show-main-window",
     "allow-desktop-start-window-dragging",
     "allow-desktop-finish-shutdown",
+    "allow-desktop-get-toggle-hotkey",
+    "allow-desktop-set-toggle-hotkey",
     {
       "identifier": "http:default",
       "allow": [

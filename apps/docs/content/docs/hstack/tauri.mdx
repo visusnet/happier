@@ -16,6 +16,18 @@ The Tauri app is a native desktop wrapper around the web UI. It’s useful when 
   - the local loopback URL `http://127.0.0.1:<port>` (same-machine only).
 - If you change what URL you want embedded, rebuild the Tauri app.
 
+## Show/hide hotkey
+
+In **Settings → Keyboard shortcuts** you can set a system-wide shortcut that shows and hides Happier, like a dedicated hotkey window. It is off until you switch on **Show/hide hotkey** in the **Global hotkey** group and choose a shortcut: press the keys or type one such as `Alt+Space`. Switching it off keeps the saved shortcut.
+
+- Press the shortcut while Happier is in front to hide its window; on macOS 14 or later focus moves on to the next app, and the pet overlay stays on screen. Press it again and Happier comes back to the front.
+- If Happier is hidden, minimized, covered by another window or on another macOS Space, the shortcut brings it to the front on the Space you are on instead of hiding it.
+- A full-screen window cannot be moved: the shortcut takes you to its Space, and hiding it hides the whole app (including the pet overlay) and leaves the Space to macOS, which does not always return you to where you came from.
+- The shortcut works while Happier is running, also with its window closed. After you quit it only keeps working if Happier starts at login, because it then stays in the menu bar (or system tray); the shortcut opens the window again from there.
+- The shortcut must include `Ctrl`, `Alt` or the super key (`Cmd` on macOS, `Win` elsewhere), plus a letter, digit, function key, `Space`, `Enter`, `Tab` or an arrow key.
+- If another app already owns the combination, Settings says so and your previous shortcut keeps working until you pick another one.
+- Linux under Wayland does not allow apps to listen for system-wide shortcuts, so the setting is shown as unavailable there.
+
 ## Prereqs
 
 - Rust toolchain installed

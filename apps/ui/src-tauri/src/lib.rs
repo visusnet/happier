@@ -29,6 +29,9 @@ mod desktop_notification;
 mod window_chrome;
 
 #[cfg(desktop)]
+mod toggle_hotkey;
+
+#[cfg(desktop)]
 mod startup;
 
 #[cfg(desktop)]
@@ -172,7 +175,9 @@ pub fn run() {
                 window_chrome::desktop_start_window_dragging,
                 shutdown::desktop_finish_shutdown,
                 app_icon::desktop_get_app_icon,
-                app_icon::desktop_set_app_icon
+                app_icon::desktop_set_app_icon,
+                toggle_hotkey::desktop_get_toggle_hotkey,
+                toggle_hotkey::desktop_set_toggle_hotkey
             ]);
     }
 
@@ -202,6 +207,7 @@ pub fn run() {
                 // The saved icon first: the main window takes it as it is built.
                 app_icon::register(app);
                 window_chrome::register(app)?;
+                toggle_hotkey::register(app)?;
                 tray::register(app)?;
                 pet_overlay::register(app)?;
                 menu_bar::register(app.handle());

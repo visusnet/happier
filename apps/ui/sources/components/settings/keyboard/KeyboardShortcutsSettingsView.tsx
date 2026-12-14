@@ -22,6 +22,7 @@ import {
 } from './keyboardShortcutsSettingsModel';
 import { showKeyboardShortcutCapturePrompt } from './showKeyboardShortcutCapturePrompt';
 import { Icon } from '@/components/ui/icons/Icon';
+import { DesktopToggleHotkeySetting } from '@/components/settings/desktop/DesktopToggleHotkeySetting';
 
 export const KeyboardShortcutsSettingsView = React.memo(function KeyboardShortcutsSettingsView() {
     const { theme } = useUnistyles();
@@ -120,6 +121,8 @@ export const KeyboardShortcutsSettingsView = React.memo(function KeyboardShortcu
                     showChevron={false}
                 />
             </ItemGroup>
+
+            <DesktopToggleHotkeySetting />
 
             {model.conflicts.length > 0 ? (
                 <ItemGroup title={t('settingsKeyboard.conflictsGroupTitle')}>

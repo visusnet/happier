@@ -102,6 +102,23 @@ describe('KeyboardShortcutsSettingsView', () => {
         expect(screen.findByTestId('settings-keyboard-shortcuts-conflicts')).toBeTruthy();
     });
 
+    it('offers the global hotkey group in the desktop shell only', async () => {
+        const { KeyboardShortcutsSettingsView } = await import('./KeyboardShortcutsSettingsView');
+        expect((await renderSettingsView(<KeyboardShortcutsSettingsView />)).findByTestId('settings-desktop-toggle-hotkey-enabled')).toBeNull();
+
+        vi.stubGlobal('__TAURI_INTERNALS__', {
+            invoke: async () => ({ accelerator: null, enabled: false }),
+        });
+        try {
+            vi.resetModules();
+            const { KeyboardShortcutsSettingsView: DesktopView } = await import('./KeyboardShortcutsSettingsView');
+            const desktop = await renderSettingsView(<DesktopView />);
+            expect(desktop.findByTestId('settings-desktop-toggle-hotkey-enabled')).toBeTruthy();
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
     it('renders translated command titles instead of synthesized command ids', async () => {
         const { KeyboardShortcutsSettingsView } = await import('./KeyboardShortcutsSettingsView');
         const screen = await renderSettingsView(<KeyboardShortcutsSettingsView />);

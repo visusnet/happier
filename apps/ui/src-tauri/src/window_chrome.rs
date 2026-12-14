@@ -20,7 +20,7 @@ mod macos_window_frame;
 mod window_frame;
 
 #[cfg(desktop)]
-const MAIN_WINDOW_LABEL: &str = "main";
+pub(crate) const MAIN_WINDOW_LABEL: &str = "main";
 
 #[cfg(desktop)]
 const DESKTOP_WINDOW_STATE_EVENT: &str = "desktopWindow://state";
